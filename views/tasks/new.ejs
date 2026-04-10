@@ -1,0 +1,54 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h3>Add New Task</h3>
+    <form method="POST" action="/tasks" novalidate class="needs-validation">
+        <!-- TITLE -->
+      <div class="mb-3">
+        <label class="form-label">Task Title</label>
+        <input 
+          name="task[title]" 
+          placeholder="Task title" 
+          type="text" 
+          class="form-control" 
+          required
+        >
+        <div class="valid-feedback">Title looks good!</div>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="mb-3"> 
+        <label class="form-label">Description</label>
+        <textarea 
+          name="task[description]" 
+          class="form-control" 
+        ></textarea>
+      </div>
+
+      <!-- DUE DATE (Calendar) -->
+      <div class="mb-3">
+        <label class="form-label">Due Date</label>
+        <input 
+          type="date" 
+          name="task[dueDate]" 
+          class="form-control"
+          required
+        >
+      </div>
+      <!-- PRIORITY -->
+      <div class="mb-3">
+        <label class="form-label">Priority</label>
+        <select name="task[priority]" class="form-select">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      
+      <button class="btn btn-dark add-btn mt-3">Add </button>
+
+    </form>
+  </div>
+</div>

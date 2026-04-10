@@ -1,0 +1,85 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+
+  <% allTasks.forEach(task => { %>
+
+    <%
+      const isOverdue =
+        task.dueDate &&
+        new Date(task.dueDate) < new Date() &&
+        !task.completed;
+    %>
+
+    <div class="col-md-6 col-lg-4 mb-4">
+
+      <div class="card task-card shadow-sm h-100 <%= isOverdue ? 'overdue' : '' %>">
+
+        <!-- STATUS BADGE (TOP RIGHT) -->
+        <span class="task-status-badge
+          <%= task.completed ? 'completed' : isOverdue ? 'overdue' : 'pending' %>">
+
+          <%= task.completed ? "Done" : isOverdue ? "Overdue" : "Pending" %>
+
+        </span>
+
+        <div class="card-body d-flex flex-column justify-content-between">
+
+          <!-- TITLE -->
+          <h5 class="card-title">
+            <%= task.title %>
+          </h5>
+
+          <!-- DESCRIPTION (optional) -->
+          <% if (task.description) { %>
+            <p class="card-text text-muted">
+              <%= task.description %>
+            </p>
+          <% } %>
+
+          <!-- DUE DATE -->
+          <% if (task.dueDate) { %>
+            <p class="task-date">
+              📅 <%= new Date(task.dueDate).toDateString() %>
+            </p>
+          <% } else { %>
+            <p class="task-date text-muted">
+              📅 No due date
+            </p>
+          <% } %>
+
+          <!-- ACTION BUTTONS -->
+          <div class="task-action d-flex gap-2 mt-3">
+
+            <!-- TOGGLE DONE / UNDO -->
+            <form action="/tasks/<%= task._id %>/toggle" method="POST">
+              <button class="btn btn-sm icon-btn <%= task.completed ? 'btn-secondary' : 'btn-success' %>">
+                <% if (task.completed) { %>
+                  <i class="fa-solid fa-rotate-left"></i>
+                <% } else { %>
+                  <i class="fa-solid fa-check"></i>
+                <% } %>
+              </button>
+            </form>
+
+            <!-- EDIT -->
+            <a href="/tasks/<%= task._id %>/edit" class="btn btn-warning btn-sm icon-btn">
+              <i class="fa-solid fa-pen"></i>
+            </a>
+            <!-- DELETE -->
+            <form action="/tasks/<%= task._id %>?_method=DELETE" method="POST">
+              <button class="btn btn-sm btn-danger icon-btn">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </form>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  <% }) %>
+
+</div>
